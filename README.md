@@ -146,10 +146,36 @@ Total Fees: GHS 10.50
 Invalid Mobile Money caught: Phone number must be 10 digits starting with 0.
 
 ## Question 4: Abstraction
-- Folder: q4-abstraction
-- How to run: php index.php
-- Output:
-- Explanation:
+
+### Files
+- `Exportable.php` – Defines the `Exportable` interface.
+- `Timestampable.php` – Defines the reusable timestamp trait.
+- `ReportExporter.php` – Abstract class containing shared properties and the export process.
+- `CsvExporter.php` – Exports reports in CSV format.
+- `MarkdownExporter.php` – Exports reports in Markdown format.
+- `index.php` – Tests both exporters and saves the reports.
+- `output/` – Contains the generated CSV and Markdown files.
+
+### How to Run
+```bash
+cd q4-abstraction
+php index.php
+```
+
+### Explanation
+
+**1. Why is `export()` final while `formatHeader()` and `formatRow()` are abstract?**
+
+The `export()` method is final because all exporters should follow the same export process. The abstract methods allow each subclass to provide its own formatting.
+
+**2. Difference between an interface, abstract class and trait**
+
+- An interface defines methods that implementing classes must provide.
+- An abstract class provides shared properties and methods while requiring subclasses to implement certain methods.
+- A trait allows reusable methods to be shared across different classes.
+
+### Output
+Both `output/lab_scores.csv` and `output/lab_scores.md` are generated successfully. The test also confirms that the abstract `ReportExporter` class cannot be instantiated.
 
 ## AI Tool Declaration
 I used ChatGPT to explain PHP concepts and assist with understanding
