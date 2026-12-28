@@ -58,10 +58,42 @@ The scores property is private because scores should not be modified directly fr
 This protects the integrity of the student's academic record.
 
 ## Question 2: Inheritance
-- Folder: q2-inheritance
-- How to run: php index.php
-- Output:
-- Explanation:
+Description
+This question demonstrates inheritance in PHP using a campus shop product system. A parent class called Product contains common product properties and methods. The child classes inherit these properties and methods while adding their own specific features.
+
+Files
+Product.php – Defines the parent Product class.
+
+FoodItem.php – Defines food products and their expiry dates.
+
+ElectronicItem.php – Defines electronic products and their warranty periods.
+
+SmartPhone.php – Defines smartphones and their storage capacity.
+
+index.php – Creates objects and tests the inheritance implementation.
+
+How to Run
+cd q2-inheritance
+php index.php
+Understanding Inheritance and Visibility
+
+1. Why can SmartPhone access $this->name but not $this->sku?
+
+The $name property is declared as protected in the Product class. Protected properties can be accessed inside the parent class and its child classes. Since SmartPhone inherits indirectly from Product through ElectronicItem, it can access $this->name.
+
+However, $sku is declared as private. Private properties can only be accessed directly inside the class where they are declared. Therefore, SmartPhone cannot access $this->sku directly. It can retrieve the SKU using the public getSku() method inherited from Product.
+
+2. What happens when getSku() is overridden in FoodItem?
+
+The PHP interpreter produces a fatal error because getSku() was declared as a final method in Product.
+
+A final method cannot be overridden by a child class. This protects the original implementation from being changed by subclasses.
+
+Error: Paste the actual error message obtained when testing this in your PHP environment.
+
+3. Why is the error produced?
+
+The final keyword prevents child classes from overriding a method. Since FoodItem inherits from Product, it must use the inherited getSku() implementation rather than defining another method with the same name.
 
 ## Question 3: Polymorphism
 - Folder: q3-polymorphism
