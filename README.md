@@ -4,13 +4,58 @@
 ## Student Information
 - Full Name: AMPONSAH DENNIS
 - Student ID: 22454570
-- GitHub Repository: 
+- GitHub Repository: https://github.com/Amponsah544/dcit201-assignment2-php-22454570.git
 
 ## Question 1: Encapsulation
-- Folder: q1-encapsulation
-- How to run: php index.php
-- Output:
-- Explanation:
+Description
+This question demonstrates encapsulation in PHP using a StudentRecord class. The class protects student information and academic scores through access modifiers, validation methods and a readonly student ID.
+
+Files
+StudentRecord.php
+index.php
+
+How to Run
+Open the terminal and execute:
+
+cd q1-encapsulation
+php index.php
+Program Output
+Student ID: 22454570
+Name: Dennis Amponsah
+
+Adding DCIT 201 (85): Accepted
+Adding DCIT 203 (76): Accepted
+Adding MATH 221 (68): Accepted
+Adding STAT 223 (42): Accepted
+
+Adding score above 100 (DCIT 205, 105): Rejected
+Adding duplicate course (DCIT 201, 90): Rejected
+Adding badly formatted code (dcit201, 70): Rejected
+
+Course Count: 4
+Average: 67.75
+
+Grade for DCIT 201: A
+Grade for DCIT 203: B+
+Grade for MATH 221: C+
+Grade for STAT 223: F
+Grade for DCIT 299: N/A
+
+Empty name caught: Name cannot be empty.
+Private property access caught: Cannot access private property StudentRecord::$scores
+Readonly modification caught: Cannot modify readonly property StudentRecord::$studentId
+Answers to README Questions
+1. Explain the difference between private and readonly.
+private is an access modifier that restricts direct access to a property or method from outside its class. A private property can only be accessed directly within the class where it is declared.
+
+readonly prevents a property from being reassigned after it has been initialized. It is useful for values that should remain unchanged after object creation.
+
+2. Why is studentId public and readonly while scores is private?
+The studentId property is public and readonly because it needs to be accessible from outside the class, but its value must not change after the student record has been created.
+
+The scores property is private because scores should not be modified directly from outside the class. They must be added through the addScore() method, which validates the course code, checks the score range and prevents duplicate courses.
+
+This protects the integrity of the student's academic record.
 
 ## Question 2: Inheritance
 - Folder: q2-inheritance
