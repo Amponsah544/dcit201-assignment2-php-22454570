@@ -96,10 +96,54 @@ Error: Paste the actual error message obtained when testing this in your PHP env
 The final keyword prevents child classes from overriding a method. Since FoodItem inherits from Product, it must use the inherited getSku() implementation rather than defining another method with the same name.
 
 ## Question 3: Polymorphism
-- Folder: q3-polymorphism
-- How to run: php index.php
-- Output:
-- Explanation:
+Description
+This question demonstrates polymorphism using different payment methods in an online checkout system.
+
+The PaymentMethod interface defines two common methods: getName() and getFee(). Four classes implement this interface: MobileMoney, CardPayment, CashPayment and BankTransfer.
+
+Files
+Network.php – Defines the mobile money networks.
+
+PaymentMethod.php – Defines the common payment interface.
+
+MobileMoney.php – Implements mobile money payments with a 1% fee.
+
+CardPayment.php – Implements card payments with a 2.5% fee.
+
+CashPayment.php – Implements cash payments without a fee.
+
+BankTransfer.php – Implements bank transfers with a flat GHS 3.50 fee.
+
+index.php – Tests all payment methods.
+
+How to Run
+cd q3-polymorphism
+php index.php
+Understanding Polymorphism
+1. How does checkout() give a different result for each object although its code never changes?
+
+The checkout() function accepts an object that implements the PaymentMethod interface. Each payment class provides its own implementation of getName() and getFee().
+
+When checkout() calls these methods, PHP executes the implementation belonging to the actual object supplied. This allows the same function to handle different payment methods without checking their individual class types.
+
+2. What would be needed to support a new payment type such as a gift voucher?
+
+I would create a new GiftVoucher class that implements the PaymentMethod interface and provides its own implementations of getName() and getFee().
+
+I would not need to change the existing checkout() function or rewrite the other payment classes. The new class can work with the existing checkout system because it follows the same interface.
+
+Testing Results
+The program tests all four payment methods using GHS 200.
+
+### Actual Testing Output
+Amount: GHS 200.00 | Method: Mobile Money (MTN - 0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card (**** 1234) | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total Fees: GHS 10.50
+
+Invalid Mobile Money caught: Phone number must be 10 digits starting with 0.
 
 ## Question 4: Abstraction
 - Folder: q4-abstraction
